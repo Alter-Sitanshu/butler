@@ -1,0 +1,16 @@
+{
+    "readCount":12343279,
+    "mergedReadCount":0,
+    "writeCount":10938346,
+    "mergedWriteCount":0,
+    "readBytes":288416593920,
+    "writeBytes":253605714432,
+    "readTime":7685,
+    "writeTime":8776,
+    "iopsInProgress":0,
+    "ioTime":0,
+    "weightedIO":0,
+    "name":"C:",
+    "serialNumber":"",
+    "label":""
+}
