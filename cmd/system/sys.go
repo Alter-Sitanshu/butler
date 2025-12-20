@@ -1,6 +1,8 @@
 package system
 
-import "github.com/spf13/cobra"
+import (
+	"github.com/spf13/cobra"
+)
 
 var SysCmd = &cobra.Command{
 	Use:   "sys",
@@ -12,5 +14,7 @@ func init() {
 	SysCmd.AddCommand(
 		cpuCmd,
 		fileCmd,
+		dockerRunCmd,
+		dockerStopCmd,
 	)
 }

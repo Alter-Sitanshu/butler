@@ -9,7 +9,7 @@ import (
 )
 
 var fileCmd = &cobra.Command{
-	Use:   "file",
+	Use:   "file [filepath]",
 	Short: "Outputs a file's meta data",
 	Long: `
 		Fetches the specified file's meta data
