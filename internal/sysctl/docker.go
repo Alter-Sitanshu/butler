@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"runtime"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -27,7 +28,11 @@ func StopDockerContainers(cmd *cobra.Command, args []string) error {
 	switch {
 	case all:
 		fmt.Println("Cleaning up all docker containers...")
-		return execDocker("stop", "$(docker ps -q)")
+		ids, err := getRunningContainers()
+		if err != nil {
+			return err
+		}
+		return execDocker(append([]string{"stop"}, ids...)...)
 
 	case image != "":
 		fmt.Printf("Cleaning containers of image:(%s)...\n", image)
@@ -42,6 +47,20 @@ func StopDockerContainers(cmd *cobra.Command, args []string) error {
 	default:
 		return fmt.Errorf("please specify a container, --all, or --image")
 	}
+}
+
+func getRunningContainers(filters ...string) ([]string, error) {
+	args := []string{"ps", "-q"}
+	args = append(args, filters...)
+
+	cmd := exec.Command("docker", args...)
+	out, err := cmd.Output()
+	if err != nil {
+		return nil, err
+	}
+
+	ids := strings.Fields(string(out))
+	return ids, nil
 }
 
 func execDocker(args ...string) error {
